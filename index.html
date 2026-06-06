@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Pizza restaurant</title>
+</head>
+<body>
+
+<h1>Pizza restaurant system</h1>
+
+<div id="menu"></div>
+
+<h2>Total orders : <span id="count">0</span>  </h2>
+<h2>total price : <span id="total">0</span> L.E.</h2>
+<em>Note: you can order more than one pizza</em>
+<em>1 US dollar = 50 L.E pounds</em>
+
+<button onclick="clearOrder()"> clear the order </button>
+
+<script>
+
+
+
+  let count = 0;
+  let total = 0;
+
+
+let pizzas = [
+  { name: "Margherita", price: 100},
+
+  { name: "Pepperoni", price: 120},
+
+  { name: "BBQ Chicken", price: 140},  
+  { name: "Veggie", price: 110},
+  { name: "Extra Cheese", price: 130  },
+  
+  { name: "Hawaiian", price: 150}
+
+
+];
+
+let menu = document.getElementById("menu");
+
+for (let p of pizzas) {
+
+  let title = document.createElement("h3");
+  title.innerText = p.name + " - " + p.price + " L.E.";
+
+  let btn = document.createElement("button");
+  btn.innerText   = "order";
+
+  btn.onclick = function() {
+
+    count++  ;
+    total += p.price;
+    update();
+  };
+
+
+  let hr = document.createElement("hr");
+
+  menu.appendChild(title);
+  menu.appendChild(btn);
+  menu.appendChild(hr);
+}
+
+
+function update() {
+  document.getElementById("count").innerText = count;
+  document.getElementById("total").innerText = total;
+}
+
+
+function clearOrder() {
+  
+  count = 0;
+  total = 0;
+  update();
+
+}
+
+setInterval(function() {
+  document.title = "Pizza Orders: " + count;
+}, 500);
+
+
+</script>
+
+</body>
+
+</html>
+
